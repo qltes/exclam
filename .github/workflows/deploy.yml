@@ -1,0 +1,47 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# a newer push waits for the deploy thats already going out instead of cutting it off
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # also copies the engine into public/engine, see scripts/copy-engine.ts
+      - run: npm ci
+      - run: npm test
+      # project pages live under the repo name, qltes.github.io/exclam/
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      # pages has no fallback for routes like /review/..., but it serves 404.html for
+      # anything it cant find, so that gets the app too and the router takes it from there
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

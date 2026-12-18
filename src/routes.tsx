@@ -20,18 +20,22 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
     ]
   : [];
 
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <Layout />,
-    hydrateFallbackElement: <></>,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: "u/:source/:username", element: <LibraryPage /> },
-      { path: "review/:gameId", element: <ReviewPage /> },
-      { path: "credits", element: <CreditsPage /> },
-      ...devRoutes,
-      { path: "*", element: <Navigate to="/" replace /> },
-    ],
-  },
-]);
+export const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <Layout />,
+      hydrateFallbackElement: <></>,
+      children: [
+        { index: true, element: <HomePage /> },
+        { path: "u/:source/:username", element: <LibraryPage /> },
+        { path: "review/:gameId", element: <ReviewPage /> },
+        { path: "credits", element: <CreditsPage /> },
+        ...devRoutes,
+        { path: "*", element: <Navigate to="/" replace /> },
+      ],
+    },
+  ],
+  // github pages serves it from /exclam/ instead of the root
+  { basename: import.meta.env.BASE_URL },
+);

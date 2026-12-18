@@ -2,6 +2,8 @@
 
 free chess game review that runs in your browser. chess.com only gives you one free review a day and locks the rest behind a subscription, so i made my own. you pull in your games from chess.com or lichess or just paste a pgn, and stockfish goes through every move and grades it basically the same way chess.com does, brilliant all the way down to blunder. no account, no limit on how many games you review, and your games never leave your device
 
+**try it at [qltes.github.io/exclam](https://qltes.github.io/exclam/)**
+
 ![the opera game (morphy, paris 1858) at 16. Qb8+, graded brilliant](docs/screenshots/review.png)
 
 ## what it does
@@ -152,6 +154,8 @@ its just a static site so `dist/` can go on any static host. the host only has t
 
 - send `index.html` for paths it doesnt know, since the app has its own routes like `/review/...` and `/u/chesscom/...`
 - serve `.wasm` files as `application/wasm`. a lot of hosts answer a missing file with `index.html` and a 200, which makes the engine hang forever with no error, so exclam checks the type before starting it and shows an error instead
+
+the live site is on github pages. every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs the tests, builds with `--base=/exclam/` since pages serves it under the repo name, and copies `index.html` to `404.html`. pages has no fallback for routes like `/review/...`, but it serves `404.html` for anything it cant find, so the app still loads there and the router takes over
 
 ## project layout
 
