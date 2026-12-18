@@ -1,0 +1,40 @@
+.board {
+  --from: color-mix(in srgb, var(--highlight) 14%, transparent);
+  --to: color-mix(in srgb, var(--highlight) 26%, transparent);
+  --check: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--danger) 85%, transparent),
+    transparent 72%
+  );
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* grade colors can be a lot stronger before a black piece gets hard to see on them */
+.board[data-graded] {
+  --from: color-mix(in srgb, var(--highlight) 28%, transparent);
+  --to: color-mix(in srgb, var(--highlight) 46%, transparent);
+}
+
+.badge {
+  position: absolute;
+  width: 5.2%;
+  border-radius: var(--radius-full);
+  outline: 2px solid var(--bg-elevated);
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: pop var(--dur-base) var(--ease-spring) var(--dur-fast) backwards;
+}
+
+.badge > * {
+  display: grid;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}

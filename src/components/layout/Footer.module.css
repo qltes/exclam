@@ -1,0 +1,23 @@
+.footer {
+  composes: text-subhead from global;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  max-width: 1440px;
+  margin: var(--space-8) auto 0;
+  padding: var(--space-5) var(--space-6) var(--space-8);
+  border-top: 1px solid var(--separator);
+  color: var(--label-secondary);
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding-inline: var(--space-4);
+  }
+}

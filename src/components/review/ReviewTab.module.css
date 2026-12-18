@@ -1,0 +1,66 @@
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+}
+
+/* next to each other when theres room, so on a big screen nothing is below the fold */
+@container (min-width: 520px) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.opening {
+  composes: text-callout from global;
+  padding: var(--space-3) var(--space-3) 0;
+}
+
+.heading {
+  composes: text-control from global;
+  padding: var(--space-4) var(--space-3) var(--space-2);
+}
+
+.accuracy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 var(--space-3);
+  border: 1px solid var(--separator);
+}
+
+/* each half is the color that player had */
+.player {
+  min-width: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  background: var(--side-white);
+  color: var(--side-black);
+}
+
+.player[data-side="b"] {
+  background: var(--side-black);
+  color: var(--side-white);
+}
+
+.name {
+  composes: text-subhead from global;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.number {
+  composes: text-large-title from global;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .scroll {
+    flex: none;
+    overflow: visible;
+  }
+}

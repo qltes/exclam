@@ -1,0 +1,18 @@
+.section {
+  margin-bottom: var(--space-8);
+}
+
+.month {
+  composes: text-title3 from global;
+  position: sticky;
+  top: 52px;
+  z-index: 1;
+  padding: var(--space-3) 0;
+  background: var(--bg);
+}
+
+@media (max-width: 767px) {
+  .month {
+    top: 48px;
+  }
+}

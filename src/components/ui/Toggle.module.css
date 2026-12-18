@@ -1,0 +1,34 @@
+.toggle {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--label-tertiary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.toggle::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--on-tint);
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+.toggle:checked {
+  background: var(--tint);
+}
+
+.toggle:checked::before {
+  translate: 18px;
+}
+
+.toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

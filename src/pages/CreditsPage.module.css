@@ -1,0 +1,36 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 760px;
+}
+
+.list {
+  padding: 0;
+  border-top: 1px solid var(--separator);
+  list-style: none;
+}
+
+.credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--separator);
+}
+
+.name {
+  composes: text-headline from global;
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.use {
+  grid-row: 2;
+  color: var(--label-secondary);
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

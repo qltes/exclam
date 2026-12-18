@@ -1,0 +1,5 @@
+dist
+public/engine
+package-lock.json
+*.md
+public/openings.json

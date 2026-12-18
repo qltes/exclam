@@ -1,0 +1,67 @@
+/* black fills the whole bar and white grows over it. column-reverse puts the first
+   child at the bottom, which is where white belongs unless the board is flipped */
+.bar {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  height: 100%;
+  outline: 1px solid var(--separator);
+  background: var(--side-black);
+}
+
+.bar[data-bottom="b"] {
+  flex-direction: column;
+}
+
+.white {
+  flex: none;
+  height: var(--white);
+  background: var(--side-white);
+  transition: height var(--dur-slow) var(--ease-out);
+}
+
+/* sits at the end of whoever is winning, where theres always enough of their color behind it */
+.label {
+  composes: text-caption from global;
+  position: absolute;
+  right: 0;
+  left: 0;
+  padding: var(--space-1) 0;
+  text-align: center;
+}
+
+.label[data-leader="w"] {
+  color: var(--side-black);
+}
+
+.label[data-leader="b"] {
+  color: var(--side-white);
+}
+
+.bar[data-bottom="w"] .label[data-leader="w"],
+.bar[data-bottom="b"] .label[data-leader="b"] {
+  bottom: 0;
+}
+
+.bar[data-bottom="w"] .label[data-leader="b"],
+.bar[data-bottom="b"] .label[data-leader="w"] {
+  top: 0;
+}
+
+/* a thin strip above the board on phones, too thin for the number */
+@media (max-width: 767px) {
+  .bar,
+  .bar[data-bottom="b"] {
+    flex-direction: row;
+  }
+
+  .white {
+    width: var(--white);
+    height: 100%;
+    transition: width var(--dur-slow) var(--ease-out);
+  }
+
+  .label {
+    display: none;
+  }
+}

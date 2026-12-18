@@ -1,0 +1,55 @@
+/* same height for every move, otherwise everything under it jumps while you step through */
+.banner {
+  --fill: var(--fill-secondary);
+  --ink: var(--label);
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  height: 92px;
+  padding: 0 var(--space-4);
+  background: var(--fill);
+  color: var(--ink);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  composes: text-title3 from global;
+}
+
+.reason {
+  composes: text-callout from global;
+}
+
+.side {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.side .best {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font: var(--text-control);
+}
+
+.side .best:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .side .best {
+    height: 44px;
+  }
+}

@@ -1,0 +1,88 @@
+/* the board gets whatever height is left after the toolbar, page padding, both player bars
+   and the controls, so the whole game fits without scrolling. the review gets the rest */
+.page {
+  --bar: 28px;
+  --bar-gap: var(--space-2);
+
+  display: grid;
+  grid-template-columns:
+    minmax(
+      0,
+      calc(clamp(340px, 100dvh - 244px, 900px) + var(--bar) + var(--bar-gap))
+    )
+    minmax(300px, 1fr);
+  gap: var(--space-5);
+}
+
+/* everything goes in the board column except the eval bar, which runs along the whole side */
+.board {
+  display: grid;
+  grid-template-columns: var(--bar) minmax(0, 1fr);
+  column-gap: var(--bar-gap);
+  align-content: start;
+}
+
+.board > * {
+  grid-column: 2;
+}
+
+.board > .bar {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+/* the review is taken out of the flow so a long game cant make the row taller than the board */
+.moves {
+  position: relative;
+}
+
+.moves > * {
+  position: absolute;
+  inset: 0;
+}
+
+.missing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .moves > * {
+    position: static;
+  }
+
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board > *,
+  .board > .bar {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .board > .bar {
+    height: 6px;
+  }
+}
+
+/* the board stays put while the review scrolls under it */
+@media (max-width: 767px) and (min-height: 700px) {
+  .board {
+    position: sticky;
+    top: 48px;
+    z-index: 1;
+    background: var(--bg);
+  }
+}

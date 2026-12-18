@@ -1,0 +1,113 @@
+import { Chess } from "chess.js";
+import type { PositionEval } from "../engine/uci";
+import type { Ply } from "../import/types";
+import { BRILLIANT, GREAT, MAX_POINTS_LOST, MISS } from "./config";
+import type { Grade } from "./grades";
+import { isObviousCapture, isSacrifice } from "./see";
+import { lineWinPct } from "./winPercent";
+
+// win chances are for whoever made the move
+export interface MoveReview {
+  grade: Grade;
+  winBefore: number;
+  winAfter: number;
+  // how much of the win chance the move threw away, 0 to 1
+  pointsLost: number;
+}
+
+interface MoveToReview {
+  ply: Ply;
+  before: PositionEval;
+  after: PositionEval;
+  // the other sides move right before this one
+  previousPly?: Ply;
+  previous?: MoveReview;
+  inBook: boolean;
+}
+
+export function reviewMove(move: MoveToReview): MoveReview {
+  const winBefore = lineWinPct(move.before.lines[0]!);
+  // after the move its the opponents turn, so this score is theirs and has to be flipped
+  const winAfter = 100 - lineWinPct(move.after.lines[0]!);
+  // two searches never agree exactly, so a fine move can look like it gained a little
+  const pointsLost = Math.max(0, (winBefore - winAfter) / 100);
+
+  const scores = { winBefore, winAfter, pointsLost };
+  return { ...scores, grade: pickGrade(move, scores) };
+}
+
+// the order matters, the first one that fits wins
+function pickGrade(
+  { ply, before, after, previousPly, previous, inBook }: MoveToReview,
+  { winBefore, winAfter, pointsLost }: Omit<MoveReview, "grade">,
+): Grade {
+  if (new Chess(ply.fenBefore).moves().length === 1) return "forced";
+  if (inBook) return "book";
+
+  // a sacrifice that forces mate counts no matter how good the position already was.
+  // without this the queen sacrifice that ends the opera game could never be brilliant,
+  // because a mate in 2 is already a 100% win before its played
+  const forcesMate = (after.lines[0]!.mate ?? 0) < 0;
+  if (
+    pointsLost <= BRILLIANT.maxPointsLost &&
+    winAfter >= BRILLIANT.minWinAfter &&
+    (winBefore <= BRILLIANT.maxWinBefore || forcesMate) &&
+    // slowest check, so it goes last
+    isSacrifice(ply)
+  ) {
+    return "brilliant";
+  }
+
+  const [best, second] = before.lines;
+  const isTopMove = ply.uci === best!.pv[0];
+  if (
+    isTopMove &&
+    second &&
+    (lineWinPct(best!) - lineWinPct(second)) / 100 >= GREAT.minGap &&
+    !isObviousCapture(ply, previousPly)
+  ) {
+    return "great";
+  }
+
+  if (
+    previous &&
+    previous.pointsLost >= MISS.minOpponentLost &&
+    winBefore >= MISS.minWinBefore &&
+    pointsLost >= MISS.minPointsLost &&
+    winAfter >= MISS.minWinAfter &&
+    winAfter < MISS.maxWinAfter
+  ) {
+    return "miss";
+  }
+
+  if (isTopMove || pointsLost < MAX_POINTS_LOST.best) return "best";
+  if (pointsLost <= MAX_POINTS_LOST.excellent) return "excellent";
+  if (pointsLost <= MAX_POINTS_LOST.good) return "good";
+  if (pointsLost <= MAX_POINTS_LOST.inaccuracy) return "inaccuracy";
+  if (pointsLost <= MAX_POINTS_LOST.mistake) return "mistake";
+  return "blunder";
+}
+
+// a move needs the score from before and after it, so with n positions analyzed there are
+// n - 1 moves to grade. already graded ones get passed in so nothing is done twice
+export function reviewMoves(
+  plies: Ply[],
+  evals: PositionEval[],
+  bookPlies: number,
+  done: MoveReview[] = [],
+): MoveReview[] {
+  const reviews = [...done];
+  for (let i = done.length; i < evals.length - 1; i++) {
+    reviews.push(
+      reviewMove({
+        ply: plies[i]!,
+        before: evals[i]!,
+        after: evals[i + 1]!,
+        previousPly: plies[i - 1],
+        previous: reviews[i - 1],
+        inBook: i < bookPlies,
+      }),
+    );
+  }
+  return reviews;
+}

@@ -1,0 +1,66 @@
+/* a solid bar in the color that player has, the board sits between the two */
+.strip {
+  --ground: var(--side-white);
+  --ink: var(--side-black);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 48px;
+  min-width: 0;
+  padding: 0 var(--space-2) 0 var(--space-4);
+  outline: 1px solid var(--separator);
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.strip[data-side="b"] {
+  --ground: var(--side-black);
+  --ink: var(--side-white);
+}
+
+.name {
+  composes: text-title3 from global;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rating {
+  composes: text-callout from global;
+}
+
+.captures {
+  display: flex;
+  flex: none;
+  margin-left: var(--space-2);
+}
+
+.piece {
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+}
+
+.piece[data-first] {
+  margin-left: 0;
+}
+
+.piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clock {
+  composes: text-title3 from global;
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+/* whoever is to move has the running clock, flipped like everything else thats active */
+.clock[data-running] {
+  background: var(--ink);
+  color: var(--ground);
+}

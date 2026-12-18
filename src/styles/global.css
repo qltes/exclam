@@ -1,0 +1,119 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  /* the font shorthand resets this to normal, and every text style uses the shorthand */
+  font-variant-numeric: tabular-nums !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--label);
+  font: var(--text-body);
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tint);
+  outline-offset: 2px;
+}
+
+.text-large-title {
+  font: var(--text-large-title);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+
+.text-title1 {
+  font: var(--text-title1);
+  letter-spacing: var(--tracking-title);
+}
+
+.text-title2 {
+  font: var(--text-title2);
+  letter-spacing: var(--tracking-title);
+}
+
+.text-title3 {
+  font: var(--text-title3);
+  letter-spacing: var(--tracking-title);
+}
+
+.text-headline {
+  font: var(--text-headline);
+  letter-spacing: var(--tracking-body);
+}
+
+.text-body {
+  font: var(--text-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.text-callout {
+  font: var(--text-callout);
+  letter-spacing: 0;
+}
+
+.text-subhead {
+  font: var(--text-subhead);
+  letter-spacing: 0;
+}
+
+.text-footnote {
+  font: var(--text-footnote);
+  letter-spacing: 0;
+}
+
+.text-caption {
+  font: var(--text-caption);
+  letter-spacing: 0;
+}
+
+.text-control {
+  font: var(--text-control);
+  letter-spacing: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

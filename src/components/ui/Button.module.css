@@ -1,0 +1,44 @@
+.button {
+  composes: text-headline from global;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition:
+    scale var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  scale: 0.97;
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+.primary {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.primary:active:not(:disabled) {
+  background: var(--tint-pressed);
+}
+
+.secondary {
+  background: var(--fill-secondary);
+  color: var(--label);
+}
+
+.text {
+  color: var(--tint);
+}
+
+.destructive {
+  color: var(--danger);
+}

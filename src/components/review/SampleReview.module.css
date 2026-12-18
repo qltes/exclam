@@ -1,0 +1,52 @@
+/* the board is the biggest square that still fits in the window with everything around it,
+   and never under 480px because the 17 rows next to it need that much */
+.sample {
+  --moves: 232px;
+  --bar: 28px;
+  --graph: 76px;
+
+  width: 100%;
+  max-width: calc(max(480px, 100dvh - 310px) + var(--bar) + var(--moves));
+  border: 1px solid var(--separator);
+  background: var(--bg-elevated);
+}
+
+.game {
+  display: grid;
+  grid-template-columns: var(--bar) minmax(0, 1fr) var(--moves);
+}
+
+.game > table {
+  height: 100%;
+}
+
+.caption {
+  composes: text-callout from global;
+  padding: var(--space-3) var(--space-4);
+  color: var(--label-secondary);
+}
+
+.link {
+  color: var(--label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game > :first-child {
+    height: 6px;
+  }
+}
+
+/* keeps the board in view under the toolbar, otherwise picking a late move changes a board you cant see */
+@media (max-width: 767px) and (min-height: 600px) {
+  .game > :nth-child(2) {
+    position: sticky;
+    top: 48px;
+    z-index: 1;
+  }
+}

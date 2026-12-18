@@ -1,0 +1,79 @@
+.page {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+.theme {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+  color: var(--label);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.heading {
+  composes: text-subhead from global;
+  color: var(--label-secondary);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.grades,
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.grades li,
+.swatches li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-sm);
+}
+
+.type {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.board {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: repeating-conic-gradient(
+    var(--board-dark) 0% 25%,
+    var(--board-light) 0% 50%
+  );
+}
+
+.sheetBody {
+  display: grid;
+  gap: var(--space-4);
+}

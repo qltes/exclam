@@ -1,0 +1,12 @@
+.wordmark {
+  display: inline-flex;
+  color: var(--label);
+  font: var(--text-wordmark);
+  letter-spacing: var(--tracking-wordmark);
+}
+
+.badge {
+  align-self: flex-start;
+  display: flex;
+  margin-left: 0.06em;
+}

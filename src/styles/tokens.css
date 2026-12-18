@@ -1,0 +1,189 @@
+/* every color, radius, shadow and text style lives here, swap this file to restyle the whole app.
+   the interface is only ink on paper (or the other way around in dark), anything selected gets
+   inverted, and color always means a move grade. the greys share the hue of the slate board */
+
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI",
+    Roboto, system-ui, sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI",
+    Roboto, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+
+  --text-large-title: 700 clamp(34px, 24px + 2vw, 50px) / 1.06
+    var(--font-display);
+  --text-title1: 700 28px / 34px var(--font-display);
+  --text-title2: 600 22px / 28px var(--font-display);
+  --text-title3: 600 20px / 25px var(--font-display);
+  --text-headline: 600 15px / 20px var(--font-sans);
+  --text-body: 400 15px / 22px var(--font-sans);
+  --text-callout: 400 14px / 20px var(--font-sans);
+  --text-subhead: 400 13px / 18px var(--font-sans);
+  --text-footnote: 400 12px / 16px var(--font-sans);
+  --text-caption: 600 11px / 13px var(--font-sans);
+  --text-control: 600 13px / 18px var(--font-sans);
+  --text-mono: 400 13px / 19px var(--font-mono);
+  --text-wordmark: 700 23px / 28px var(--font-display);
+
+  --tracking-wordmark: -0.035em;
+  --tracking-title: -0.025em;
+  --tracking-body: 0;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+
+  --backdrop: rgba(17, 21, 26, 0.45);
+
+  /* the two players, these dont flip with the theme */
+  --side-white: #fcfdff;
+  --side-black: #141b24;
+
+  /* same in both themes. every glyph has at least 4.6:1 on its fill, they get used as text */
+  --grade-brilliant: #8843ce;
+  --grade-great: #1a76cb;
+  --grade-best: #1b8145;
+  --grade-excellent: #9cd15f;
+  --grade-good: #a0b9a0;
+  --grade-book: #8b6642;
+  --grade-inaccuracy: #f6cd30;
+  --grade-mistake: #f89125;
+  --grade-miss: #cf327a;
+  --grade-blunder: #c92324;
+  --grade-forced: #6e757d;
+
+  --grade-brilliant-glyph: #ffffff;
+  --grade-great-glyph: #ffffff;
+  --grade-best-glyph: #ffffff;
+  --grade-excellent-glyph: #141b24;
+  --grade-good-glyph: #141b24;
+  --grade-book-glyph: #ffffff;
+  --grade-inaccuracy-glyph: #141b24;
+  --grade-mistake-glyph: #141b24;
+  --grade-miss-glyph: #ffffff;
+  --grade-blunder-glyph: #ffffff;
+  --grade-forced-glyph: #ffffff;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f2f5f8;
+  --bg-elevated: #fcfdff;
+  --bg-grouped: #e7ecf0;
+  --fill-secondary: #d7dde4;
+  --fill-tertiary: #e3e8ee;
+  --label: #141b24;
+  --label-secondary: #4f5964;
+  --label-tertiary: #7a848f;
+  --separator: #cdd3da;
+  --tint: #141b24;
+  --tint-pressed: #353e4a;
+  --on-tint: #f2f5f8;
+  --success: #1b763a;
+  --danger: #b51f1f;
+  --shimmer: rgba(252, 253, 255, 0.7);
+  --shadow-lg:
+    0 1px 3px rgba(20, 27, 36, 0.12), 0 16px 48px rgba(20, 27, 36, 0.2);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #11151a;
+  --bg-elevated: #1b2026;
+  --bg-grouped: #171b21;
+  --fill-secondary: #343a42;
+  --fill-tertiary: #252b32;
+  --label: #e8ebef;
+  --label-secondary: #a1a9b0;
+  --label-tertiary: #6e757e;
+  --separator: #30363d;
+  --tint: #e8ebef;
+  --tint-pressed: #b9bec4;
+  --on-tint: #11151a;
+  --success: #68ca80;
+  --danger: #f97770;
+  --shimmer: rgba(232, 235, 239, 0.07);
+  --shadow-lg: 0 1px 3px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* css cant share one block between a selector and a media query, so this is a copy of dark.
+   tests/tokens.test.ts fails if the two drift apart */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+
+    --bg: #11151a;
+    --bg-elevated: #1b2026;
+    --bg-grouped: #171b21;
+    --fill-secondary: #343a42;
+    --fill-tertiary: #252b32;
+    --label: #e8ebef;
+    --label-secondary: #a1a9b0;
+    --label-tertiary: #6e757e;
+    --separator: #30363d;
+    --tint: #e8ebef;
+    --tint-pressed: #b9bec4;
+    --on-tint: #11151a;
+    --success: #68ca80;
+    --danger: #f97770;
+    --shimmer: rgba(232, 235, 239, 0.07);
+    --shadow-lg: 0 1px 3px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* coordinates. the other square color is too faint to read on its own, so pull it towards black */
+[data-board] {
+  --board-on-light: color-mix(in srgb, var(--board-dark) 65%, #000000);
+  --board-on-dark: color-mix(in srgb, var(--board-dark) 30%, #000000);
+}
+
+[data-board="slate"] {
+  --board-light: #e6eaf0;
+  --board-dark: #8fa1b3;
+}
+
+[data-board="walnut"] {
+  --board-light: #eedcc2;
+  --board-dark: #b58a63;
+}
+
+[data-board="graphite"] {
+  --board-light: #c9ced4;
+  --board-dark: #6e7781;
+}
+
+[data-board="sage"] {
+  --board-light: #e4ebdd;
+  --board-dark: #8fa88a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease-spring: var(--ease-out);
+  }
+}

@@ -1,0 +1,32 @@
+.status {
+  composes: text-subhead from global;
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-1) 0 var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--separator);
+  color: var(--label-secondary);
+}
+
+.status strong {
+  color: var(--label);
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--fill-secondary);
+}
+
+.progress {
+  height: 100%;
+  background: var(--tint);
+  transition: width var(--dur-base) var(--ease-out);
+}

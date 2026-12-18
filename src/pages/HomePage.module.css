@@ -1,0 +1,48 @@
+.page {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.page > section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.intro {
+  max-width: 440px;
+}
+
+.tagline {
+  margin-top: var(--space-4);
+  color: var(--label-secondary);
+}
+
+.import {
+  margin-top: var(--space-8);
+}
+
+.privacy {
+  composes: text-subhead from global;
+  margin-top: var(--space-3);
+  color: var(--label-secondary);
+}
+
+@media (min-width: 1120px) {
+  .hero {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .intro {
+    align-self: center;
+  }
+
+  .hero > :last-child {
+    justify-self: end;
+  }
+}

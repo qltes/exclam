@@ -1,0 +1,74 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
+.site {
+  color: var(--label-secondary);
+}
+
+.ratings {
+  composes: text-subhead from global;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.rating {
+  composes: text-title2 from global;
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* lichess has one more option and it doesnt fit on a phone. the padding is
+   room for the focus ring, overflow would cut it off */
+.classes {
+  max-width: 100%;
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+  overflow-x: auto;
+}
+
+.search {
+  flex: 1 1 200px;
+  max-width: 360px;
+}
+
+@media (max-width: 767px) {
+  .search {
+    max-width: none;
+  }
+}
+
+.skeletons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.note {
+  margin-bottom: var(--space-4);
+  color: var(--label-secondary);
+}
+
+.error {
+  margin-bottom: var(--space-3);
+  color: var(--danger);
+}

@@ -1,0 +1,31 @@
+.bar {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--space-2);
+  width: 100%;
+}
+
+.submit {
+  height: 44px;
+}
+
+.error {
+  composes: text-subhead from global;
+  grid-column: 1 / -1;
+  color: var(--danger);
+}
+
+.error:not(:empty) {
+  margin-top: var(--space-2);
+}
+
+.hint {
+  color: var(--label-secondary);
+}

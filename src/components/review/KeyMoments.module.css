@@ -1,0 +1,50 @@
+.heading {
+  composes: text-control from global;
+  padding: var(--space-5) var(--space-3) var(--space-2);
+}
+
+.none {
+  padding: var(--space-5) var(--space-3) 0;
+  color: var(--label-secondary);
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.moment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-1) var(--space-3);
+  text-align: left;
+}
+
+.moment:hover {
+  background: var(--fill-tertiary);
+}
+
+.moment:focus-visible {
+  outline-offset: -2px;
+}
+
+.moment[aria-current] {
+  background: var(--fill-secondary);
+}
+
+.move {
+  composes: text-headline from global;
+  display: block;
+}
+
+.reason {
+  composes: text-subhead from global;
+  color: var(--label-secondary);
+}
+
+.moment[aria-current] .reason {
+  color: var(--label);
+}

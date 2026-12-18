@@ -1,0 +1,21 @@
+.scroll {
+  --row: 32px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.result {
+  composes: text-headline from global;
+  padding: var(--space-3);
+  border-top: 1px solid var(--separator);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .scroll {
+    flex: none;
+    overflow: visible;
+  }
+}

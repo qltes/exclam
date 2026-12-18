@@ -1,0 +1,23 @@
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--fill);
+  color: var(--glyph);
+}
+
+.glyph {
+  width: 64%;
+  fill: currentColor;
+  overflow: visible;
+}
+
+.stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

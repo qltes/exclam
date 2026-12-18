@@ -1,0 +1,58 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 52px;
+  border-bottom: 1px solid var(--separator);
+  background: var(--bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.home {
+  border-radius: var(--radius-xs);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.title {
+  composes: text-headline from global;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  margin-left: var(--space-3);
+  color: var(--label-secondary);
+  font-weight: 400;
+}
+
+/* the names are right above and below the board anyway, so drop it when its tight */
+@media (max-width: 1023px) {
+  .title {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .toolbar {
+    height: 48px;
+  }
+
+  .inner {
+    padding: 0 var(--space-4);
+  }
+}

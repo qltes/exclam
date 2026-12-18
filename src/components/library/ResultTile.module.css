@@ -1,0 +1,22 @@
+.tile {
+  composes: text-headline from global;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--label-tertiary);
+  border-radius: var(--radius-sm);
+  background: var(--side-white);
+  color: var(--side-black);
+}
+
+.tile[data-side="b"] {
+  background: var(--side-black);
+  color: var(--side-white);
+}
+
+.plain {
+  composes: text-control from global;
+  min-width: 32px;
+  text-align: center;
+}

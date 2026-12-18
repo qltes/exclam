@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* some players have a thousand games a month, this skips drawing the ones off screen */
+.grid li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 114px;
+}

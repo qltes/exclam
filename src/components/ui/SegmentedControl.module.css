@@ -1,0 +1,55 @@
+.track {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: 36px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--fill-tertiary);
+}
+
+.track:has(:focus-visible) {
+  outline: 2px solid var(--tint);
+  outline-offset: 2px;
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--count));
+  border-radius: var(--radius-sm);
+  background: var(--tint);
+  translate: calc(var(--index) * 100%);
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.option {
+  composes: text-control from global;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--space-4);
+  color: var(--label-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.option:hover {
+  color: var(--label);
+}
+
+.option:has(:checked) {
+  color: var(--on-tint);
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}

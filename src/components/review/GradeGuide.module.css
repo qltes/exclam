@@ -1,0 +1,18 @@
+.guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5) var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.mark {
+  display: flex;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.meaning {
+  composes: text-callout from global;
+  color: var(--label-secondary);
+}

@@ -1,0 +1,32 @@
+.field {
+  composes: text-control from global;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.input {
+  composes: text-body from global;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--label-tertiary);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.input:hover {
+  border-color: var(--label-secondary);
+}
+
+.input:focus-visible {
+  border-color: var(--tint);
+  outline-offset: -2px;
+}
+
+/* ios zooms the whole page when you focus an input under 16px */
+@media (pointer: coarse) {
+  .input {
+    font-size: max(1em, 16px);
+  }
+}

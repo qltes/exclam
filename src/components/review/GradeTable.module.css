@@ -1,0 +1,69 @@
+.table {
+  width: 100%;
+  margin-top: var(--space-5);
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  height: 32px;
+  padding: 0;
+  text-align: right;
+}
+
+.table thead th {
+  font: var(--text-control);
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.table tr > :first-child {
+  width: 100%;
+  font: var(--text-callout);
+  text-align: left;
+}
+
+.table thead tr > :first-child {
+  font: var(--text-control);
+}
+
+.grade {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-left: var(--space-3);
+}
+
+.badge {
+  display: flex;
+}
+
+.zero {
+  composes: text-callout from global;
+  color: var(--label-secondary);
+}
+
+.table .zero {
+  padding: 0 var(--space-3);
+}
+
+.count {
+  composes: text-headline from global;
+  min-width: 100%;
+  height: 32px;
+  padding: 0 var(--space-3);
+  text-align: right;
+}
+
+.count:hover {
+  background: var(--fill-tertiary);
+}
+
+.count:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+  .count {
+    height: 44px;
+  }
+}
