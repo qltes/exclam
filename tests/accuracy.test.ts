@@ -58,4 +58,12 @@ describe("gameAccuracy", () => {
     const moves = [lost(0), lost(0), lost(40, "forced"), lost(0)];
     expect(gameAccuracy(plies, moves).w).toBeCloseTo(100, 1);
   });
+
+  it("leaves book moves out", () => {
+    const moves = [lost(0, "book"), lost(0), lost(10), lost(0)];
+    expect(gameAccuracy(plies, moves).w).toBeCloseTo(
+      moveAccuracy(lost(10)) ** 2 / 100,
+      1,
+    );
+  });
 });

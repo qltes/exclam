@@ -17,8 +17,12 @@ export function moveAccuracy({ winBefore, winAfter }: MoveReview) {
 export function gameAccuracy(plies: Ply[], reviews: MoveReview[]): Accuracy {
   const average = (color: Color) => {
     const moves = reviews
-      // when theres only one legal move you cant get it wrong
-      .filter(({ grade }, i) => plies[i]!.color === color && grade !== "forced")
+      // when theres only one legal move you cant get it wrong. book moves are out too, over
+      // 70 games they put it about 5 points above chess.com, without them its about 1
+      .filter(
+        ({ grade }, i) =>
+          plies[i]!.color === color && grade !== "forced" && grade !== "book",
+      )
       .map(moveAccuracy);
     if (moves.length === 0) return 100;
     const mean = moves.reduce((a, b) => a + b, 0) / moves.length;

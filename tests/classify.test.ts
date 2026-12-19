@@ -88,6 +88,14 @@ describe("grades", () => {
     );
   });
 
+  it("is great to find the one move that cashes in on their slip", () => {
+    const only = { best: "g1f3", second: cp(-150) };
+    expect(review(quiet, cp(0), cp(0), { ...only, previous: slip }).grade).toBe(
+      "great",
+    );
+    expect(review(quiet, cp(0), cp(0), only).grade).toBe("best");
+  });
+
   it("isnt great to take back or take something for free", () => {
     const only = { second: cp(-300) };
     const [, takes] = parsePgn(
@@ -126,6 +134,29 @@ describe("grades", () => {
     expect(review(onlyMove, cp(-900), cp(900), { inBook: true }).grade).toBe(
       "forced",
     );
+  });
+
+  it("isnt book when the book line is just bad", () => {
+    const damiano = played("1. e4 e5 2. Nf3 f6");
+    const book = { inBook: true };
+    expect(review(damiano, cp(-20), cp(30), book).grade).toBe("book");
+    expect(review(damiano, cp(-20), cp(150), book).grade).toBe("mistake");
+  });
+
+  it("is a mistake to walk into a quick mate, even in a game thats already lost", () => {
+    expect(review(quiet, cp(-1500), { mate: 2 }).grade).toBe("mistake");
+    // a slow one is just a bad position getting worse
+    expect(review(quiet, cp(-1500), { mate: 9 }).grade).toBe("excellent");
+    // and it doesnt count when the mate was coming anyway
+    expect(review(quiet, { mate: -3 }, { mate: 1 }).grade).toBe("best");
+  });
+
+  it("is a miss to pass up a quick mate", () => {
+    expect(review(quiet, { mate: 3 }, cp(-2000)).grade).toBe("miss");
+    // a different mate is fine
+    expect(review(quiet, { mate: 3 }, { mate: -4 }).grade).toBe("best");
+    // and a long one is easy to not see
+    expect(review(quiet, { mate: 8 }, cp(-2000)).grade).toBe("excellent");
   });
 });
 

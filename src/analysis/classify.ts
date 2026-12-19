@@ -1,7 +1,7 @@
 import { Chess } from "chess.js";
 import type { PositionEval } from "../engine/uci";
 import type { Ply } from "../import/types";
-import { BRILLIANT, GREAT, MAX_POINTS_LOST, MISS } from "./config";
+import { BRILLIANT, GREAT, MATE, MAX_POINTS_LOST, MISS } from "./config";
 import type { Grade } from "./grades";
 import { isObviousCapture, isSacrifice } from "./see";
 import { lineWinPct } from "./winPercent";
@@ -42,12 +42,17 @@ function pickGrade(
   { winBefore, winAfter, pointsLost }: Omit<MoveReview, "grade">,
 ): Grade {
   if (new Chess(ply.fenBefore).moves().length === 1) return "forced";
-  if (inBook) return "book";
+  // some book lines are just bad, like 2...f6. chess.com calls those mistakes too
+  if (inBook && pointsLost <= MAX_POINTS_LOST.inaccuracy) return "book";
+
+  // scores after the move are the opponents, so a mate they have is positive there and
+  // yours is negative. explain.ts reads them the same way
+  const theirMate = after.lines[0]!.mate ?? 0;
 
   // a sacrifice that forces mate counts no matter how good the position already was.
   // without this the queen sacrifice that ends the opera game could never be brilliant,
   // because a mate in 2 is already a 100% win before its played
-  const forcesMate = (after.lines[0]!.mate ?? 0) < 0;
+  const forcesMate = theirMate < 0;
   if (
     pointsLost <= BRILLIANT.maxPointsLost &&
     winAfter >= BRILLIANT.minWinAfter &&
@@ -60,10 +65,14 @@ function pickGrade(
 
   const [best, second] = before.lines;
   const isTopMove = ply.uci === best!.pv[0];
+  const minGap =
+    (previous?.pointsLost ?? 0) >= GREAT.minOpponentLost
+      ? GREAT.minGapAfterSlip
+      : GREAT.minGap;
   if (
     isTopMove &&
     second &&
-    (lineWinPct(best!) - lineWinPct(second)) / 100 >= GREAT.minGap &&
+    (lineWinPct(best!) - lineWinPct(second)) / 100 >= minGap &&
     !isObviousCapture(ply, previousPly)
   ) {
     return "great";
@@ -78,6 +87,26 @@ function pickGrade(
     winAfter < MISS.maxWinAfter
   ) {
     return "miss";
+  }
+
+  const yourMate = best!.mate ?? 0;
+  if (
+    !isTopMove &&
+    yourMate > 0 &&
+    yourMate <= MATE.missed &&
+    theirMate >= 0 &&
+    winAfter >= MISS.minWinAfter
+  ) {
+    return "miss";
+  }
+  if (
+    !isTopMove &&
+    theirMate > 0 &&
+    theirMate <= MATE.allowed &&
+    yourMate >= 0 &&
+    pointsLost <= MAX_POINTS_LOST.mistake
+  ) {
+    return "mistake";
   }
 
   if (isTopMove || pointsLost < MAX_POINTS_LOST.best) return "best";

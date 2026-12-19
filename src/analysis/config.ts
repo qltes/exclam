@@ -25,7 +25,9 @@ export const MAX_CP = 1000;
 // these are the most a move can lose and still get the grade, anything over is a blunder
 export const MAX_POINTS_LOST = {
   best: 0.001,
-  excellent: 0.02,
+  // chess.com hands out excellent about five times as often as good, for moves that lose
+  // up to 3 or 4%. at 0.02 a lot of their excellent moves came out good here
+  excellent: 0.035,
   good: 0.05,
   // the spec had 0.1. in a real game that gave black 4 mistakes where chess.com had 7,
   // and the three missing ones lost between 0.076 and 0.095
@@ -34,7 +36,8 @@ export const MAX_POINTS_LOST = {
 };
 
 export const BRILLIANT = {
-  // a bit more than excellent, two searches of the same position can differ by this much
+  // two searches of the same position can differ by this much, so a sound sacrifice can
+  // still look like it lost a little
   maxPointsLost: 0.03,
   // giving a piece away when youre already winning everything isnt impressive
   maxWinBefore: 90,
@@ -49,6 +52,11 @@ export const GREAT = {
   // how much better the best move has to be than the second best. losing this much is
   // where blunders start, so every other move would have been one
   minGap: 0.2,
+  // right after the other side slips up this much...
+  minOpponentLost: 0.1,
+  // ...it only has to be the one good way to cash in. chess.com called one like that great
+  // with the next move 10% behind, but thats a single example so far
+  minGapAfterSlip: 0.075,
 };
 
 export const MISS = {
@@ -62,6 +70,15 @@ export const MISS = {
   maxWinAfter: 60,
 };
 
+// in moves, how close a mate has to be before it decides the grade
+export const MATE = {
+  // letting them mate this fast is at least a mistake, even when the game was already lost
+  // and the win chance barely moves. chess.com flagged every one in the games checked
+  allowed: 2,
+  // having a mate this short and playing something else is a miss
+  missed: 3,
+};
+
 // accuracy was compared to 214 accuracies from chess.com, from 107 daily, rapid, blitz and
 // bullet games. it ends up 3.4 points off on average on games it wasnt tuned on
 export const ACCURACY = {
@@ -70,8 +87,9 @@ export const ACCURACY = {
   // a plain average is way too kind to messy games, chess.com gives those 50 where the
   // average says 70. squaring it pulls those down and barely touches the clean ones
   power: 2,
-  // add one when changing anything here, so the game list drops the scores saved before
-  version: 2,
+  // add one when changing anything here or in accuracy.ts, so the game list drops the
+  // scores saved before
+  version: 3,
 };
 
 export const MAX_KEY_MOMENTS = 6;
