@@ -144,17 +144,24 @@ describe("grades", () => {
   });
 
   it("is a mistake to walk into a quick mate, even in a game thats already lost", () => {
-    expect(review(quiet, cp(-1500), { mate: 2 }).grade).toBe("mistake");
+    expect(review(quiet, cp(-1500), { mate: 3 }).grade).toBe("mistake");
+    // one a bit further off still costs something
+    expect(review(quiet, cp(-1500), { mate: 5 }).grade).toBe("good");
     // a slow one is just a bad position getting worse
     expect(review(quiet, cp(-1500), { mate: 9 }).grade).toBe("excellent");
-    // and it doesnt count when the mate was coming anyway
-    expect(review(quiet, { mate: -3 }, { mate: 1 }).grade).toBe("best");
+  });
+
+  it("counts making a mate come sooner, even when it was coming anyway", () => {
+    // the same mate is still the best you can do
+    expect(review(quiet, { mate: -3 }, { mate: 3 }).grade).toBe("best");
+    expect(review(quiet, { mate: -3 }, { mate: 2 }).grade).toBe("excellent");
+    expect(review(quiet, { mate: -7 }, { mate: 2 }).grade).toBe("mistake");
   });
 
   it("is a miss to pass up a quick mate", () => {
     expect(review(quiet, { mate: 3 }, cp(-2000)).grade).toBe("miss");
-    // a different mate is fine
-    expect(review(quiet, { mate: 3 }, { mate: -4 }).grade).toBe("best");
+    // a different mate still wins, just not the fastest way
+    expect(review(quiet, { mate: 3 }, { mate: -4 }).grade).toBe("excellent");
     // and a long one is easy to not see
     expect(review(quiet, { mate: 8 }, cp(-2000)).grade).toBe("excellent");
   });

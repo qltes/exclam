@@ -70,11 +70,17 @@ export const MISS = {
   maxWinAfter: 60,
 };
 
-// in moves, how close a mate has to be before it decides the grade
+// in moves, how close a mate has to be before it decides the grade. from about 600 moves in
+// 151 chess.com reviews where a mate showed up on either side
 export const MATE = {
-  // letting them mate this fast is at least a mistake, even when the game was already lost
-  // and the win chance barely moves. chess.com flagged every one in the games checked
-  allowed: 2,
+  // walking into a mate this fast is at least a mistake, even when the game was already lost
+  // and the win chance barely moves. chess.com did that 48 times out of 53
+  allowed: 3,
+  // one up to this long is still at least good, 41 out of 46. past it they mostly say excellent
+  slow: 6,
+  // already getting mated and making it come this many moves sooner, into one of the fast
+  // ones above, is a mistake too. just one move sooner is excellent
+  sooner: 3,
   // having a mate this short and playing something else is a miss
   missed: 3,
 };

@@ -2,7 +2,7 @@ import { Chess } from "chess.js";
 import type { PositionEval } from "../engine/uci";
 import type { Ply } from "../import/types";
 import { BRILLIANT, GREAT, MATE, MAX_POINTS_LOST, MISS } from "./config";
-import type { Grade } from "./grades";
+import { GRADES, type Grade } from "./grades";
 import { isObviousCapture, isSacrifice } from "./see";
 import { lineWinPct } from "./winPercent";
 
@@ -99,23 +99,40 @@ function pickGrade(
   ) {
     return "miss";
   }
-  if (
-    !isTopMove &&
-    theirMate > 0 &&
-    theirMate <= MATE.allowed &&
-    yourMate >= 0 &&
-    pointsLost <= MAX_POINTS_LOST.mistake
-  ) {
-    return "mistake";
-  }
 
-  if (isTopMove || pointsLost < MAX_POINTS_LOST.best) return "best";
+  if (isTopMove) return "best";
+  return worse(byPointsLost(pointsLost), mateFloor(yourMate, -theirMate));
+}
+
+function byPointsLost(pointsLost: number): Grade {
+  if (pointsLost < MAX_POINTS_LOST.best) return "best";
   if (pointsLost <= MAX_POINTS_LOST.excellent) return "excellent";
   if (pointsLost <= MAX_POINTS_LOST.good) return "good";
   if (pointsLost <= MAX_POINTS_LOST.inaccuracy) return "inaccuracy";
   if (pointsLost <= MAX_POINTS_LOST.mistake) return "mistake";
   return "blunder";
 }
+
+// mates are in moves from the movers side, positive when theyre giving it, negative when
+// theyre getting it and 0 for none. this is the least a move other than the engines top
+// one can get when a mate is involved, since win chance cant tell one mate from another
+export function mateFloor(before: number, after: number): Grade | undefined {
+  if (after < 0 && before >= 0) {
+    if (-after <= MATE.allowed) return "mistake";
+    if (-after <= MATE.slow) return "good";
+  }
+  // it was coming anyway, but now its sooner
+  if (before < 0 && after < 0 && after > before) {
+    return after - before >= MATE.sooner && -after <= MATE.allowed
+      ? "mistake"
+      : "excellent";
+  }
+  // still mating, just not the fastest way
+  if (before > 0 && after > 0) return "excellent";
+}
+
+export const worse = (grade: Grade, other?: Grade) =>
+  other && GRADES.indexOf(other) > GRADES.indexOf(grade) ? other : grade;
 
 // a move needs the score from before and after it, so with n positions analyzed there are
 // n - 1 moves to grade. already graded ones get passed in so nothing is done twice
