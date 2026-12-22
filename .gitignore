@@ -6,3 +6,7 @@ public/engine
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# chess.com labels for fitting the grades, stays local
+/data/
+/scripts/labelfit/
