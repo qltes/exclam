@@ -1,4 +1,4 @@
-import { LibraryBig, SunMoon } from "lucide-react";
+import { LibraryBig, Star, SunMoon } from "lucide-react";
 import { Link, useMatch } from "react-router-dom";
 import { formatDate, TIME_CLASS_LABELS } from "../../format";
 import { useGameStore } from "../../store/gameStore";
@@ -39,6 +39,16 @@ export function Toolbar() {
         </Link>
         {reviewing && <GameTitle />}
         <nav className={styles.actions}>
+          {/* new tab, leaving the page would stop a review thats still running */}
+          <a
+            href="https://github.com/qltes/exclam"
+            target="_blank"
+            aria-label="Star on GitHub"
+            className={styles.star}
+          >
+            <Star size={16} aria-hidden />
+            <span className={styles.starText}>Star on GitHub</span>
+          </a>
           {lastPlayer && (
             <IconLink
               icon={LibraryBig}
