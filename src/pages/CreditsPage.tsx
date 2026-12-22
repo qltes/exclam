@@ -21,9 +21,27 @@ const CREDITS = [
   },
   {
     name: "Chess pieces by Colin M.L. Burnett",
-    use: "The piece drawings.",
-    license: "CC BY-SA 3.0",
-    url: "https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces",
+    use: (
+      <>
+        The piece drawings, from{" "}
+        <a
+          className={styles.link}
+          href="https://commons.wikimedia.org/wiki/File:Chess_klt45.svg"
+        >
+          Wikimedia
+        </a>
+        .
+      </>
+    ),
+    license: (
+      <a
+        className={styles.link}
+        href="https://creativecommons.org/licenses/by-sa/3.0/"
+      >
+        CC BY-SA 3.0
+      </a>
+    ),
+    url: "https://en.wikipedia.org/wiki/User:Cburnett",
   },
   {
     name: "lichess chess-openings",
@@ -52,6 +70,13 @@ export function CreditsPage() {
           full license text
         </a>
         , and its source code is linked below.
+      </p>
+      <p>
+        Exclam itself is GPL-3.0, and{" "}
+        <a className={styles.link} href="https://github.com/qltes/exclam">
+          the code is on GitHub
+        </a>
+        .
       </p>
       <ul className={styles.list}>
         {CREDITS.map(({ name, use, license, url }) => (
