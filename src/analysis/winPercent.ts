@@ -1,5 +1,5 @@
 import type { EngineLine, PositionEval } from "../engine/uci";
-import { MAX_CP, WIN_CURVE } from "./config";
+import { MATE, MAX_CP, WIN_CURVE } from "./config";
 
 // turns centipawns into a chance to win, 0 to 100, for whoever the score belongs to.
 //
@@ -21,6 +21,14 @@ export function lineWinPct({ scoreCp = 0, mate }: EngineLine) {
 // mate 0 is checkmate on the board already, only a missing one means theres no mate
 export const isGettingMated = ({ mate }: EngineLine) =>
   mate !== undefined && mate <= 0;
+
+// best is what you had, reply is the other sides score after your move. still having a slower
+// mate is okay, but with a mate in 1 chess.com only lets you be one move late
+export function passedUpMate({ mate = 0 }: EngineLine, reply: EngineLine) {
+  if (mate <= 0) return false;
+  if (!isGettingMated(reply)) return true;
+  return mate === 1 && (reply.mate ?? 0) <= -MATE.slowed;
+}
 
 // the engine always scores for whoever is to move, so the same position is +100 or -100
 // depending on the turn. anything on screen needs one fixed side, and thats white

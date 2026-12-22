@@ -16,6 +16,8 @@ const cp = (scoreCp: number): Score => ({ scoreCp });
 
 const opera = parsePgn(OPERA_GAME).plies;
 const played = (pgn: string) => parsePgn(pgn).plies.at(-1)!;
+const from = (fen: string, move: string) =>
+  played(`[SetUp "1"]\n[FEN "${fen}"]\n\n${move} *`);
 
 // scores go in the way the engine sends them: before is for the player, after is for the
 // opponent. best is the engines move and second is how good the next one was
@@ -162,14 +164,14 @@ describe("grades", () => {
     expect(review(quiet, { mate: 3 }, cp(-2000)).grade).toBe("miss");
     // a different mate still wins, just not the fastest way
     expect(review(quiet, { mate: 3 }, { mate: -4 }).grade).toBe("excellent");
+    // same for a mate in 2 that got a lot slower, only a mate in 1 is stricter
+    expect(review(quiet, { mate: 2 }, { mate: -7 }).grade).toBe("excellent");
     // and a long one is easy to not see
     expect(review(quiet, { mate: 8 }, cp(-2000)).grade).toBe("excellent");
   });
 });
 
 describe("two mates in 1, playing the one the engine didnt list first", () => {
-  const from = (fen: string, move: string) =>
-    played(`[SetUp "1"]\n[FEN "${fen}"]\n\n${move} *`);
   const mates = [
     {
       color: "white",
@@ -195,6 +197,69 @@ describe("two mates in 1, playing the one the engine didnt list first", () => {
     );
   });
 });
+
+// the engine wants Rb8# for white and Rb1# for black. the scores are what stockfish gives
+describe.each([
+  {
+    color: "white",
+    fen: "7k/R7/8/8/8/8/8/1RR3K1 w - - 0 1",
+    best: "b1b8",
+    missed: "Missed mate in 1 with Rb8#.",
+    stillOne: "1. Kg2",
+    slower: [
+      { move: "1. Ra6", mate: -2 },
+      { move: "1. Ra2", mate: -3 },
+    ],
+    otherMate: "1. Rc8#",
+  },
+  {
+    color: "black",
+    fen: "1rr3k1/8/8/8/8/8/r7/7K b - - 0 1",
+    best: "b8b1",
+    missed: "Missed mate in 1 with Rb1#.",
+    stillOne: "1... Kg7",
+    slower: [
+      { move: "1... Ra3", mate: -2 },
+      { move: "1... Ra7", mate: -3 },
+    ],
+    otherMate: "1... Rc1#",
+  },
+])(
+  "$color not playing the engines mate in 1",
+  ({ fen, best, missed, stillOne, slower, otherMate }) => {
+    const play = (move: string, mate: number) => {
+      const ply = from(fen, move);
+      return { ply, ...review(ply, { mate: 1 }, { mate }, { best }) };
+    };
+
+    it("is excellent when its still mate in 1", () => {
+      const { ply, grade, before, after } = play(stillOne, -1);
+      expect(grade).toBe("excellent");
+      expect(explainMove(ply, grade, before, after)).not.toContain("Missed");
+    });
+
+    it.each(slower)(
+      "is a miss when the mate gets slower, $move",
+      ({ move, mate }) => {
+        expect(play(move, mate).grade).toBe("miss");
+      },
+    );
+
+    it.each(slower)("names the mate you missed, $move", ({ move, mate }) => {
+      const { ply, before, after } = play(move, mate);
+      // the grade is passed in, so this fails on its own if only explain.ts is wrong
+      expect(explainMove(ply, "miss", before, after)).toBe(missed);
+    });
+
+    it("is best to give a different mate", () => {
+      const { ply, grade, before, after } = play(otherMate, 0);
+      expect(grade).toBe("best");
+      expect(explainMove(ply, grade, before, after)).toBe(
+        "There was nothing better.",
+      );
+    });
+  },
+);
 
 describe("brilliant", () => {
   const [knight, queen] = [opera[18]!, opera[30]!];

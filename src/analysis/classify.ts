@@ -4,7 +4,7 @@ import type { Ply } from "../import/types";
 import { BRILLIANT, GREAT, MATE, MAX_POINTS_LOST, MISS } from "./config";
 import { GRADES, type Grade } from "./grades";
 import { isObviousCapture, isSacrifice } from "./see";
-import { isGettingMated, lineWinPct } from "./winPercent";
+import { isGettingMated, lineWinPct, passedUpMate } from "./winPercent";
 
 // win chances are for whoever made the move
 export interface MoveReview {
@@ -92,9 +92,8 @@ function pickGrade(
   const yourMate = best!.mate ?? 0;
   if (
     !isTopMove &&
-    yourMate > 0 &&
     yourMate <= MATE.missed &&
-    !forcesMate &&
+    passedUpMate(best!, after.lines[0]!) &&
     winAfter >= MISS.minWinAfter
   ) {
     return "miss";

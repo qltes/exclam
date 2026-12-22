@@ -83,6 +83,8 @@ export const MATE = {
   sooner: 3,
   // having a mate this short and playing something else is a miss
   missed: 3,
+  // a slower mate instead is fine, unless you had mate in 1 and now its this far away
+  slowed: 2,
 };
 
 // accuracy was compared to 214 accuracies from chess.com, from 107 daily, rapid, blitz and
