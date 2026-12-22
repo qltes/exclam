@@ -3,6 +3,7 @@ import { playUci, type PositionEval } from "../engine/uci";
 import type { Ply } from "../import/types";
 import type { Grade } from "./grades";
 import { hangingPieces } from "./see";
+import { isGettingMated } from "./winPercent";
 
 const PIECE_NAMES: Record<PieceSymbol, string> = {
   p: "pawn",
@@ -45,7 +46,7 @@ function explainLoss(ply: Ply, before: PositionEval, after: PositionEval) {
   const reply = after.lines[0]!;
   const bestSan = playUci(ply.fenBefore, best.pv[0]!).san;
   const wasGettingMated = (best.mate ?? 0) < 0;
-  const isStillMating = (reply.mate ?? 0) < 0;
+  const isStillMating = isGettingMated(reply);
 
   if (reply.mate && reply.mate > 0 && !wasGettingMated) {
     return `${ply.san} allows mate in ${reply.mate}.`;

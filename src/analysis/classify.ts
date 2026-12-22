@@ -4,7 +4,7 @@ import type { Ply } from "../import/types";
 import { BRILLIANT, GREAT, MATE, MAX_POINTS_LOST, MISS } from "./config";
 import { GRADES, type Grade } from "./grades";
 import { isObviousCapture, isSacrifice } from "./see";
-import { lineWinPct } from "./winPercent";
+import { isGettingMated, lineWinPct } from "./winPercent";
 
 // win chances are for whoever made the move
 export interface MoveReview {
@@ -52,7 +52,7 @@ function pickGrade(
   // a sacrifice that forces mate counts no matter how good the position already was.
   // without this the queen sacrifice that ends the opera game could never be brilliant,
   // because a mate in 2 is already a 100% win before its played
-  const forcesMate = theirMate < 0;
+  const forcesMate = isGettingMated(after.lines[0]!);
   if (
     pointsLost <= BRILLIANT.maxPointsLost &&
     winAfter >= BRILLIANT.minWinAfter &&
@@ -94,7 +94,7 @@ function pickGrade(
     !isTopMove &&
     yourMate > 0 &&
     yourMate <= MATE.missed &&
-    theirMate >= 0 &&
+    !forcesMate &&
     winAfter >= MISS.minWinAfter
   ) {
     return "miss";

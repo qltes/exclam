@@ -167,6 +167,35 @@ describe("grades", () => {
   });
 });
 
+describe("two mates in 1, playing the one the engine didnt list first", () => {
+  const from = (fen: string, move: string) =>
+    played(`[SetUp "1"]\n[FEN "${fen}"]\n\n${move} *`);
+  const mates = [
+    {
+      color: "white",
+      ply: from("6k1/5ppp/8/8/8/8/8/RR4K1 w - - 0 1", "1. Rb8#"),
+      best: "a1a8",
+    },
+    {
+      color: "black",
+      ply: from("rr4k1/8/8/8/8/8/5PPP/6K1 b - - 0 1", "1... Rb1#"),
+      best: "a8a1",
+    },
+  ];
+
+  it.each(mates)("is still best for $color", ({ ply, best }) => {
+    expect(review(ply, { mate: 1 }, { mate: 0 }, { best }).grade).toBe("best");
+  });
+
+  it.each(mates)("doesnt say $color missed a mate", ({ ply, best }) => {
+    const { before, after } = review(ply, { mate: 1 }, { mate: 0 }, { best });
+    // the grade is passed in, so this fails on its own if only explain.ts is wrong
+    expect(explainMove(ply, "miss", before, after)).not.toContain(
+      "Missed mate",
+    );
+  });
+});
+
 describe("brilliant", () => {
   const [knight, queen] = [opera[18]!, opera[30]!];
 

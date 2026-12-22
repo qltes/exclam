@@ -18,6 +18,10 @@ export function lineWinPct({ scoreCp = 0, mate }: EngineLine) {
   return winPct(scoreCp);
 }
 
+// mate 0 is checkmate on the board already, only a missing one means theres no mate
+export const isGettingMated = ({ mate }: EngineLine) =>
+  mate !== undefined && mate <= 0;
+
 // the engine always scores for whoever is to move, so the same position is +100 or -100
 // depending on the turn. anything on screen needs one fixed side, and thats white
 export const isWhiteToMove = (fen: string) => fen.split(" ")[1] === "w";
