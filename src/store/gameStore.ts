@@ -1,4 +1,4 @@
-import type { Color } from "chess.js";
+import type { Color, Square } from "chess.js";
 import { create } from "zustand";
 import { gameAccuracy } from "../analysis/accuracy";
 import { findOpening, loadBook, type Opening } from "../analysis/book";
@@ -30,6 +30,9 @@ interface GameState {
   tab: "review" | "moves";
   // the board shows the engines move instead of the one that got played
   showingBest: boolean;
+  // the board shows why its checkmate, for every piece or only the one picked in the list
+  showingWhy: boolean;
+  whyPiece?: Square;
   load: (id: string) => Promise<void>;
   // picks up where it stopped, so its also how you continue after a pause
   analyze: () => Promise<void>;
@@ -40,7 +43,12 @@ interface GameState {
   playNext: () => void;
   setTab: (tab: GameState["tab"]) => void;
   toggleBest: () => void;
+  toggleWhy: () => void;
+  // picking the same one again goes back to showing all of them
+  pickWhyPiece: (square: Square) => void;
 }
+
+const WHY_OFF = { showingWhy: false, whyPiece: undefined };
 
 // aborting these drops whatever is still on its way from an older load or analysis
 let loading = new AbortController();
@@ -53,6 +61,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
   analysis: "idle",
   tab: "review",
   showingBest: false,
+  showingWhy: false,
   currentPly: 0,
   orientation: "w",
   playing: false,
@@ -68,6 +77,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
       error: undefined,
       playing: false,
       showingBest: false,
+      ...WHY_OFF,
       evals: [],
       reviews: [],
       opening: undefined,
@@ -157,6 +167,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
       currentPly: Math.min(Math.max(ply, 0), plies.length),
       playing: false,
       showingBest: false,
+      ...WHY_OFF,
     })),
 
   flip: () =>
@@ -170,6 +181,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
       // pressing play at the end starts over
       currentPly: !playing && currentPly === plies.length ? 0 : currentPly,
       showingBest: false,
+      ...WHY_OFF,
     })),
 
   playNext: () =>
@@ -182,6 +194,14 @@ export const useGameStore = create<GameState>()((set, get) => ({
 
   toggleBest: () =>
     set(({ showingBest }) => ({ showingBest: !showingBest, playing: false })),
+
+  toggleWhy: () =>
+    set(({ showingWhy }) => ({ ...WHY_OFF, showingWhy: !showingWhy })),
+
+  pickWhyPiece: (square) =>
+    set(({ whyPiece }) => ({
+      whyPiece: whyPiece === square ? undefined : square,
+    })),
 }));
 
 export const currentFen = ({ plies, currentPly }: GameState) =>

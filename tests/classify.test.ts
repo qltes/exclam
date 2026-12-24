@@ -255,7 +255,7 @@ describe.each([
       const { ply, grade, before, after } = play(otherMate, 0);
       expect(grade).toBe("best");
       expect(explainMove(ply, grade, before, after)).toBe(
-        "There was nothing better.",
+        "There’s no escape from the rook.",
       );
     });
   },

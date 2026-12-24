@@ -6,6 +6,7 @@ import styles from "./Inspector.module.css";
 import { MoveBanner } from "./MoveBanner";
 import { MovesTab } from "./MovesTab";
 import { ReviewTab } from "./ReviewTab";
+import { WhyMate } from "./WhyMate";
 
 // TODO engine tab (phase 4)
 const TABS = [
@@ -24,6 +25,8 @@ export function Inspector() {
     setTab,
     showingBest,
     toggleBest,
+    showingWhy,
+    toggleWhy,
   } = useGameStore();
   const game = { plies, evals, reviews, currentPly };
 
@@ -41,7 +44,10 @@ export function Inspector() {
         {...game}
         showingBest={showingBest}
         onToggleBest={toggleBest}
+        showingWhy={showingWhy}
+        onToggleWhy={toggleWhy}
       />
+      {showingWhy && <WhyMate />}
       <EvalGraph {...game} onSelect={goTo} />
       <AnalysisStatus />
       <div className={styles.tabs}>

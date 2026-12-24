@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+import { explainMate } from "../analysis/checkmate";
 import { GRADE_LABELS, hasBetterMove } from "../analysis/grades";
 import { Board } from "../components/board/Board";
 import { BoardControls } from "../components/board/BoardControls";
@@ -21,6 +22,8 @@ export function ReviewPage() {
     currentPly,
     orientation,
     showingBest,
+    showingWhy,
+    whyPiece,
     error,
     load,
   } = useGameStore();
@@ -79,6 +82,8 @@ export function ReviewPage() {
           bestMove={
             !preview && grade && hasBetterMove(grade) ? best : undefined
           }
+          mate={showingWhy ? explainMate(fen) : undefined}
+          matePiece={whyPiece}
         />
         <PlayerStrip color={orientation} />
         <BoardControls />

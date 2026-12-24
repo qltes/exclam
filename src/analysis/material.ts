@@ -10,6 +10,15 @@ export const PIECE_VALUES: Record<PieceSymbol, number> = {
   k: 0,
 };
 
+export const PIECE_NAMES: Record<PieceSymbol, string> = {
+  p: "pawn",
+  n: "knight",
+  b: "bishop",
+  r: "rook",
+  q: "queen",
+  k: "king",
+};
+
 // how many pawns worth white is ahead by, negative when black is.
 // counted from the board instead of from captures so promotions are included
 export function materialLead(fen: string) {

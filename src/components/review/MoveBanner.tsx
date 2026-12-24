@@ -15,6 +15,8 @@ interface MoveBannerProps {
   currentPly: number;
   showingBest?: boolean;
   onToggleBest?: () => void;
+  showingWhy?: boolean;
+  onToggleWhy?: () => void;
 }
 
 // TODO retry button (phase 4)
@@ -25,6 +27,8 @@ export function MoveBanner({
   currentPly,
   showingBest,
   onToggleBest,
+  showingWhy,
+  onToggleWhy,
 }: MoveBannerProps) {
   const index = currentPly - 1;
   const ply = plies[index];
@@ -72,11 +76,21 @@ export function MoveBanner({
         {onToggleBest && hasBetterMove(grade) && (
           <Button
             variant="text"
-            className={styles.best}
+            className={styles.toggle}
             aria-pressed={showingBest}
             onClick={onToggleBest}
           >
             {showingBest ? "Show played" : "Show best"}
+          </Button>
+        )}
+        {onToggleWhy && after.lines[0]!.mate === 0 && (
+          <Button
+            variant="text"
+            className={styles.toggle}
+            aria-expanded={showingWhy}
+            onClick={onToggleWhy}
+          >
+            {showingWhy ? "Hide why" : "Show why"}
           </Button>
         )}
       </div>

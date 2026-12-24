@@ -1,18 +1,10 @@
-import type { PieceSymbol } from "chess.js";
 import { playUci, type PositionEval } from "../engine/uci";
 import type { Ply } from "../import/types";
+import { explainMate, mateSentence } from "./checkmate";
 import type { Grade } from "./grades";
+import { PIECE_NAMES } from "./material";
 import { hangingPieces } from "./see";
 import { passedUpMate } from "./winPercent";
-
-const PIECE_NAMES: Record<PieceSymbol, string> = {
-  p: "pawn",
-  n: "knight",
-  b: "bishop",
-  r: "rook",
-  q: "queen",
-  k: "king",
-};
 
 // a whole minor piece, anything less is too small to blame the move on
 const MIN_HANGING = 3;
@@ -24,6 +16,9 @@ export function explainMove(
   before: PositionEval,
   after: PositionEval,
 ): string {
+  const mate = explainMate(ply.fenAfter);
+  if (mate) return mateSentence(mate);
+
   switch (grade) {
     case "brilliant":
       return "A sound sacrifice.";
