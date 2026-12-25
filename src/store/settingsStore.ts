@@ -9,7 +9,7 @@ export type Appearance = (typeof APPEARANCES)[number];
 interface SettingsState {
   appearance: Appearance;
   setAppearance: (appearance: Appearance) => void;
-  // TODO picking this goes in the settings sheet (phase 4)
+  // TODO picking this goes in the settings sheet
   depth: DepthPreset;
   // fills in the home page field and the library button
   lastPlayer?: { site: Site; username: string };

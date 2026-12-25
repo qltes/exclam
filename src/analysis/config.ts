@@ -29,8 +29,8 @@ export const MAX_POINTS_LOST = {
   // up to 3 or 4%. at 0.02 a lot of their excellent moves came out good here
   excellent: 0.035,
   good: 0.05,
-  // the spec had 0.1. in a real game that gave black 4 mistakes where chess.com had 7,
-  // and the three missing ones lost between 0.076 and 0.095
+  // at 0.1 black got 4 mistakes in a real game where chess.com had 7, and the three
+  // missing ones lost between 0.076 and 0.095
   inaccuracy: 0.075,
   mistake: 0.2,
 };
@@ -87,8 +87,8 @@ export const MATE = {
   slowed: 2,
 };
 
-// accuracy was compared to 214 accuracies from chess.com, from 107 daily, rapid, blitz and
-// bullet games. it ends up 3.4 points off on average on games it wasnt tuned on
+// tuned on 214 accuracies from chess.com, from 107 daily, rapid, blitz and bullet games.
+// on 151 other games its 3.1 points off on average
 export const ACCURACY = {
   // how fast it drops with the win chance a move loses, this number is straight from lichess
   drop: 0.04354,

@@ -77,7 +77,7 @@ export function Board({
       style={{ "--highlight": highlight }}
     >
       {/* the library makes every piece a focusable button with no name, even with dragging off.
-          TODO only do this when the board isnt playable, retry mode needs the pieces (phase 4) */}
+          TODO only do this when the board isnt playable, retry mode needs the pieces */}
       <div inert>
         <Chessboard
           options={{

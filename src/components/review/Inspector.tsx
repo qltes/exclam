@@ -8,7 +8,7 @@ import { MovesTab } from "./MovesTab";
 import { ReviewTab } from "./ReviewTab";
 import { WhyMate } from "./WhyMate";
 
-// TODO engine tab (phase 4)
+// TODO engine tab
 const TABS = [
   { value: "review", label: "Review" },
   { value: "moves", label: "Moves" },

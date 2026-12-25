@@ -6,7 +6,7 @@ import { MoveList } from "./MoveList";
 import styles from "./MovesTab.module.css";
 
 // most moves are one of these, with a badge on all of them the interesting ones dont stand out
-// TODO setting to show them anyway (phase 4)
+// TODO setting to show them anyway
 const QUIET: Grade[] = ["best", "book"];
 
 export function MovesTab() {

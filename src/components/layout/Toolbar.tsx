@@ -18,7 +18,7 @@ const APPEARANCE_LABELS: Record<Appearance, string> = {
   dark: "Dark",
 };
 
-// TODO settings button with its sheet (phase 4)
+// TODO settings button with its sheet
 export function Toolbar() {
   const { appearance, setAppearance, lastPlayer } = useSettingsStore();
   const reviewing = useMatch("/review/:gameId");

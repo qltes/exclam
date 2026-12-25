@@ -19,7 +19,7 @@ interface MoveBannerProps {
   onToggleWhy?: () => void;
 }
 
-// TODO retry button (phase 4)
+// TODO retry button
 export function MoveBanner({
   plies,
   evals,
