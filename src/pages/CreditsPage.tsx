@@ -1,4 +1,5 @@
 import styles from "./CreditsPage.module.css";
+import { usePageTitle } from "./usePageTitle";
 
 const CREDITS = [
   {
@@ -58,6 +59,8 @@ const CREDITS = [
 ];
 
 export function CreditsPage() {
+  usePageTitle("Credits");
+
   return (
     <div className={styles.page}>
       <h1 className="text-title1">Credits</h1>

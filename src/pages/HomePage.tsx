@@ -3,8 +3,11 @@ import { RecentGames } from "../components/library/RecentGames";
 import { GradeGuide } from "../components/review/GradeGuide";
 import { SampleReview } from "../components/review/SampleReview";
 import styles from "./HomePage.module.css";
+import { usePageTitle } from "./usePageTitle";
 
 export function HomePage() {
+  usePageTitle();
+
   return (
     <div className={styles.page}>
       <div className={styles.hero}>

@@ -31,6 +31,13 @@ a.card:hover {
 
 .title {
   composes: text-headline from global;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -38,6 +45,7 @@ a.card:hover {
 
 .rating {
   composes: text-subhead from global;
+  flex: none;
   color: var(--label-secondary);
 }
 

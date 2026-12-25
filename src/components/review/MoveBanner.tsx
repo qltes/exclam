@@ -40,9 +40,18 @@ export function MoveBanner({
         <div>
           <p className={styles.title}>{ply ? ply.san : "Starting position"}</p>
           <p className={styles.reason}>
-            {ply
-              ? "Not analyzed yet."
-              : "Step through with the arrow keys, or pick a move."}
+            {ply ? (
+              "Not analyzed yet."
+            ) : (
+              <>
+                <span className={styles.keysHint}>
+                  Step through with the arrow keys, or pick a move.
+                </span>
+                <span className={styles.touchHint}>
+                  Use the buttons, or pick a move.
+                </span>
+              </>
+            )}
           </p>
         </div>
       </div>

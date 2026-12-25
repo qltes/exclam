@@ -53,7 +53,7 @@ export const GRADE_MEANINGS: Record<Grade, string> = {
   book: "Known opening theory.",
   inaccuracy: "Gave away a little of the advantage.",
   mistake: "Made the position clearly worse.",
-  miss: "Let the opponent off after their mistake.",
+  miss: "Let the opponent off after their mistake, or passed up a quick mate.",
   blunder: "Threw away a big part of the game.",
   forced: "The only legal move, so it doesn’t count.",
 };

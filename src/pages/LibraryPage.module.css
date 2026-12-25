@@ -3,6 +3,18 @@
   gap: var(--space-6);
 }
 
+.missing {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 440px;
+}
+
+.link {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .header {
   display: flex;
   flex-wrap: wrap;

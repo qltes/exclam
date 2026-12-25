@@ -27,6 +27,10 @@
   composes: text-callout from global;
 }
 
+.touchHint {
+  display: none;
+}
+
 .side {
   display: grid;
   flex: none;
@@ -49,6 +53,14 @@
 }
 
 @media (pointer: coarse) {
+  .keysHint {
+    display: none;
+  }
+
+  .touchHint {
+    display: inline;
+  }
+
   .side .toggle {
     height: 44px;
   }

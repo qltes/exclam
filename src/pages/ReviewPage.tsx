@@ -11,6 +11,7 @@ import { playUci } from "../engine/uci";
 import { formatMove } from "../format";
 import { currentFen, useGameStore } from "../store/gameStore";
 import styles from "./ReviewPage.module.css";
+import { usePageTitle } from "./usePageTitle";
 
 export function ReviewPage() {
   const { gameId = "" } = useParams();
@@ -32,6 +33,9 @@ export function ReviewPage() {
   useEffect(() => {
     void load(gameId);
   }, [gameId, load]);
+
+  const names = game && `${game.white.name} vs ${game.black.name}`;
+  usePageTitle(game?.id === gameId ? names : "Review");
 
   if (error) {
     return (
@@ -59,9 +63,7 @@ export function ReviewPage() {
 
   return (
     <div className={styles.page}>
-      <h1 className="visually-hidden">
-        {game.white.name} vs {game.black.name}
-      </h1>
+      <h1 className="visually-hidden">{names}</h1>
       <p className="visually-hidden" aria-live="polite">
         {position}
       </p>

@@ -2,6 +2,7 @@
   composes: text-headline from global;
   display: grid;
   place-items: center;
+  flex: none;
   width: 32px;
   height: 32px;
   border: 1px solid var(--label-tertiary);

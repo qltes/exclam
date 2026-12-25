@@ -28,9 +28,11 @@ export function GameCard({ game, accuracy }: GameCardProps) {
         <div className={styles.heading}>
           <ResultTile game={game} />
           <p className={styles.title}>
-            {you ? opponent.name : `${white.name} vs ${black.name}`}
+            <span className={styles.name}>
+              {you ? opponent.name : `${white.name} vs ${black.name}`}
+            </span>
             {you && opponent.rating && (
-              <span className={styles.rating}> {opponent.rating}</span>
+              <span className={styles.rating}>{opponent.rating}</span>
             )}
           </p>
         </div>

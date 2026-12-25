@@ -18,9 +18,17 @@ const SOURCES = [
   { value: "pgn", label: "PGN" },
 ] as const;
 
-export function ImportBar() {
+interface ImportBarProps {
+  // who to fill in, the last player you looked up if its left out
+  player?: { site: Site; username: string };
+  // for a page that shows the error itself, then its left out under the box
+  onError?: (message: string) => void;
+}
+
+export function ImportBar({ player, onError }: ImportBarProps) {
   const lastPlayer = useSettingsStore((s) => s.lastPlayer);
-  const [source, setSource] = useState<Source>(lastPlayer?.site ?? "chesscom");
+  const prefill = player ?? lastPlayer;
+  const [source, setSource] = useState<Source>(prefill?.site ?? "chesscom");
   const [pasting, setPasting] = useState(false);
 
   return (
@@ -43,14 +51,25 @@ export function ImportBar() {
         </>
       ) : (
         // the key starts over when the site changes, so the old name and error dont stick around
-        <PlayerSearch key={source} site={source} />
+        <PlayerSearch
+          key={source}
+          site={source}
+          username={prefill?.site === source ? prefill.username : ""}
+          onError={onError}
+        />
       )}
     </div>
   );
 }
 
-function PlayerSearch({ site }: { site: Site }) {
-  const { lastPlayer, rememberPlayer } = useSettingsStore();
+interface PlayerSearchProps {
+  site: Site;
+  username: string;
+  onError?: (message: string) => void;
+}
+
+function PlayerSearch({ site, username, onError }: PlayerSearchProps) {
+  const rememberPlayer = useSettingsStore((s) => s.rememberPlayer);
   const openLibrary = useLibraryStore((s) => s.open);
   const [error, setError] = useState<string>();
   const [searching, startSearch] = useTransition();
@@ -76,7 +95,9 @@ function PlayerSearch({ site }: { site: Site }) {
       rememberPlayer(site, query);
       await navigate(`/u/${site}/${encodeURIComponent(query)}`);
     } catch (e) {
-      setError((e as Error).message);
+      const { message } = e as Error;
+      setError(message);
+      onError?.(message);
     }
   }
 
@@ -96,7 +117,7 @@ function PlayerSearch({ site }: { site: Site }) {
             : "lichess username or game link"
         }
         name="query"
-        defaultValue={lastPlayer?.site === site ? lastPlayer.username : ""}
+        defaultValue={username}
         required
         // disabling it instead would lose the focus
         readOnly={searching}
@@ -111,7 +132,7 @@ function PlayerSearch({ site }: { site: Site }) {
         {searching ? "Finding…" : "Find games"}
       </Button>
       <p id="search-error" role="alert" className={styles.error}>
-        {error}
+        {!onError && error}
       </p>
     </form>
   );

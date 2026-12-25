@@ -11,6 +11,7 @@ import { Toast } from "../components/ui/Toast";
 import { showToast } from "../components/ui/toastStore";
 import { Toggle } from "../components/ui/Toggle";
 import styles from "./DevUiPage.module.css";
+import { usePageTitle } from "./usePageTitle";
 
 const TEXT_STYLES = [
   "large-title",
@@ -52,6 +53,8 @@ const SOURCES = [
 type SourceOption = (typeof SOURCES)[number]["value"];
 
 export function DevUiPage() {
+  usePageTitle("UI");
+
   return (
     <div className={styles.page}>
       <Showcase theme="light" />
