@@ -1,8 +1,9 @@
-import { Chess, type Color, type Square } from "chess.js";
+import type { Color, Square } from "chess.js";
 import type { CSSProperties } from "react";
 import { Chessboard, defaultArrowOptions } from "react-chessboard";
 import type { Checkmate } from "../../analysis/checkmate";
 import type { Grade } from "../../analysis/grades";
+import { loadFen } from "../../chess960";
 import styles from "./Board.module.css";
 import { GradeBadge } from "./GradeBadge";
 
@@ -24,7 +25,7 @@ interface BoardProps {
   fen: string;
   label: string;
   orientation?: Color;
-  lastMove?: { uci: string; grade?: Grade };
+  lastMove?: { from: Square; to: Square; grade?: Grade };
   // draws an arrow for a better move
   bestMove?: string;
   // shows why its checkmate instead of the last move, matePiece narrows it to one piece
@@ -43,8 +44,7 @@ export function Board({
   mate,
   matePiece,
 }: BoardProps) {
-  const from = lastMove?.uci.slice(0, 2);
-  const to = lastMove?.uci.slice(2, 4);
+  const { from, to } = lastMove ?? {};
   const matePieces =
     mate?.pieces.filter(({ square }) => !matePiece || square === matePiece) ??
     [];
@@ -157,7 +157,7 @@ function squareCorner(square: string, orientation: Color) {
 }
 
 function checkedKing(fen: string) {
-  const chess = new Chess(fen);
+  const chess = loadFen(fen);
   if (!chess.inCheck()) return undefined;
   return chess.findPiece({ type: "k", color: chess.turn() })[0];
 }

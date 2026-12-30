@@ -1,4 +1,5 @@
 import type { SearchLimits } from "../analysis/config";
+import { is960 } from "../chess960";
 import { type EngineLine, parseInfo, type PositionEval } from "./uci";
 
 export interface Engine {
@@ -64,6 +65,8 @@ export async function startEngine(): Promise<Engine> {
         [
           // the best two moves, the gap between them shows when there was only one good one
           "setoption name MultiPV value 2",
+          // has to come before the position, it changes how castling moves are written
+          `setoption name UCI_Chess960 value ${is960(fen)}`,
           `position fen ${fen}`,
           `go depth ${depth} movetime ${maxMs}`,
         ],

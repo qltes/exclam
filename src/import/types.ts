@@ -1,4 +1,4 @@
-import type { Color, PieceSymbol } from "chess.js";
+import type { Color, PieceSymbol, Square } from "chess.js";
 
 export type Source = "chesscom" | "lichess" | "pgn";
 export type Site = Exclude<Source, "pgn">;
@@ -19,6 +19,7 @@ export interface GameMeta {
   result: Result;
   timeClass?: TimeClass;
   endedAt?: number;
+  // 960 has no opening names, so those just say Chess960
   openingName?: string;
   moveCount: number;
   pgn: string;
@@ -26,15 +27,24 @@ export interface GameMeta {
   finalFen?: string;
   // the side the searched player had, missing for pasted games and links
   you?: Color;
-  // only set when it isnt standard chess, those get listed but cant be opened
+  // only set when it isnt standard chess
   variant?: string;
 }
+
+// both sites call it exactly this. any other variant gets listed but cant be opened
+export const CHESS960 = "chess960";
+export const canReview = ({ variant }: GameMeta) =>
+  !variant || variant === CHESS960;
 
 // one half-move
 export interface Ply {
   index: number;
   san: string;
+  // the way the engine writes it, so castling in 960 is the king taking its own rook
   uci: string;
+  // where the piece really started and ended up, the king when its castling
+  from: Square;
+  to: Square;
   color: Color;
   fenBefore: string;
   fenAfter: string;

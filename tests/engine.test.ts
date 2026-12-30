@@ -86,6 +86,23 @@ describe("searching", () => {
     expect(FakeWorker.latest.searches[0]).toBe("go depth 16 movetime 5000");
   });
 
+  it("only turns 960 on for 960 positions", async () => {
+    const first = search("4k3/8/8/8/8/8/8/1K4R1 w G - 0 1");
+    const second = search(START);
+    await vi.waitFor(() => expect(FakeWorker.started).toBe(1));
+    for (const count of [1, 2]) {
+      await untilSearching(count);
+      FakeWorker.latest.say(info(16, 1, 1), "bestmove e2e4");
+    }
+    await Promise.all([first, second]);
+    expect(
+      FakeWorker.latest.sent.filter((command) => command.includes("960")),
+    ).toEqual([
+      "setoption name UCI_Chess960 value true",
+      "setoption name UCI_Chess960 value false",
+    ]);
+  });
+
   it("runs one search at a time on one engine", async () => {
     const first = search(START);
     const second = search(AFTER_E4);

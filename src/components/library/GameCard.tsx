@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { Accuracy } from "../../analysis/accuracy";
 import { saveGame } from "../../db/cache";
 import { formatAge, TIME_CLASS_LABELS } from "../../format";
-import type { GameMeta } from "../../import/types";
+import { canReview, type GameMeta } from "../../import/types";
 import { MiniBoard } from "../board/MiniBoard";
 import styles from "./GameCard.module.css";
 import { ResultTile } from "./ResultTile";
@@ -37,7 +37,7 @@ export function GameCard({ game, accuracy }: GameCardProps) {
           </p>
         </div>
         <p className={styles.opening}>
-          {game.variant ? "Variant not supported" : game.openingName}
+          {canReview(game) ? game.openingName : "Variant not supported"}
         </p>
         <div className={styles.facts}>
           <span>{facts.join(", ")}</span>
@@ -56,7 +56,9 @@ export function GameCard({ game, accuracy }: GameCardProps) {
     </>
   );
 
-  if (game.variant) return <div className={styles.unsupported}>{content}</div>;
+  if (!canReview(game)) {
+    return <div className={styles.unsupported}>{content}</div>;
+  }
 
   // the review page reads the game back from storage, so save it on the way out.
   // middle click opens a new tab and only fires auxclick

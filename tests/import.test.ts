@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openChesscom, readOpening } from "../src/import/chesscom";
-import { lichessGameId, openLichess } from "../src/import/lichess";
+import {
+  fetchLichessGame,
+  lichessGameId,
+  openLichess,
+} from "../src/import/lichess";
 import type { GameMeta, LoadPage } from "../src/import/types";
 
 type Reply = () => Response;
@@ -84,6 +88,7 @@ describe("chess.com", () => {
       you: "b",
       result: "1/2-1/2",
       variant: "chess960",
+      openingName: "Chess960",
     });
   });
 
@@ -200,6 +205,22 @@ describe("lichess", () => {
     mockFetch({ "games/user": [json({}, 404)], "api/user": [json({})] });
     await expect(openLichess("someone")).rejects.toThrow(
       "wouldn’t share this player’s games",
+    );
+  });
+
+  it("opens links to 960 games but not the other variants", async () => {
+    mockFetch({
+      "game/export": [
+        json(game("aaaaaaaa", { variant: "chess960" })),
+        json(game("bbbbbbbb", { variant: "atomic" })),
+      ],
+    });
+    expect(await fetchLichessGame("aaaaaaaa")).toMatchObject({
+      variant: "chess960",
+      openingName: "Chess960",
+    });
+    await expect(fetchLichessGame("bbbbbbbb")).rejects.toThrow(
+      "only reviews standard chess and Chess960",
     );
   });
 

@@ -1,4 +1,5 @@
 import { Chess, type Color, type PieceSymbol, type Square } from "chess.js";
+import { loadFen } from "../chess960";
 import type { Ply } from "../import/types";
 import { BRILLIANT } from "./config";
 import { PIECE_VALUES } from "./material";
@@ -55,6 +56,8 @@ function captureWithCheapest(chess: Chess, square: Square) {
 // theyre hanging all the time and its rarely what the game is about
 export function hangingPieces(fen: string, side: Color): HangingPiece[] {
   const fields = fen.split(" ");
+  // you cant take anything by castling, and chess.js doesnt know the 960 kind
+  fields[2] = "-";
   if (fields[1] === side) {
     // pretend its the other sides turn. en passant only made sense for the real one
     fields[1] = side === "w" ? "b" : "w";
@@ -78,22 +81,19 @@ export function hangingPieces(fen: string, side: Color): HangingPiece[] {
 // taking back, or taking something nobody defended. everyone finds these
 export function isObviousCapture(ply: Ply, previous?: Ply) {
   if (!ply.captured) return false;
-  const to = ply.uci.slice(2, 4);
-  if (previous?.captured && previous.uci.slice(2, 4) === to) return true;
+  if (previous?.captured && previous.to === ply.to) return true;
   const opponent = ply.color === "w" ? "b" : "w";
   return hangingPieces(ply.fenBefore, opponent).some(
-    ({ square }) => square === to,
+    ({ square }) => square === ply.to,
   );
 }
 
 // did this move give up a piece on purpose, either by putting it where it can be taken or by
 // leaving it there?
 export function isSacrifice(ply: Ply) {
-  const { uci, color, captured, fenBefore, fenAfter } = ply;
+  const { uci, from, to, color, captured, fenBefore, fenAfter } = ply;
   // a new queen that gets taken right away only cost a pawn
   if (uci.length > 4) return false;
-  const from = uci.slice(0, 2);
-  const to = uci.slice(2, 4);
 
   // taking a queen and losing yours is a trade, so what you took has to come off
   const won = captured ? PIECE_VALUES[captured] : 0;
@@ -117,7 +117,7 @@ export function isSacrifice(ply: Ply) {
 // the piece was under attack already and you played something else instead of saving it
 function isIgnoredOnPurpose({ color, fenBefore, fenAfter }: Ply, loss: number) {
   // in check you have to deal with that first, so it wasnt really a choice
-  if (new Chess(fenBefore).inCheck()) return false;
+  if (loadFen(fenBefore).inCheck()) return false;
   // hitting something just as big back isnt giving anything up, thats a trade
   const opponent = color === "w" ? "b" : "w";
   return !hangingPieces(fenAfter, opponent).some((piece) => piece.loss >= loss);

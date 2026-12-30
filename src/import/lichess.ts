@@ -1,6 +1,13 @@
 import { countMoves, hashId } from "./pgn";
 import { ImportError, request } from "./request";
-import type { GameMeta, LoadPage, Result, TimeClass } from "./types";
+import {
+  canReview,
+  CHESS960,
+  type GameMeta,
+  type LoadPage,
+  type Result,
+  type TimeClass,
+} from "./types";
 
 const PAGE_SIZE = 30;
 
@@ -130,8 +137,8 @@ export async function fetchLichessGame(id: string): Promise<GameMeta> {
     throw new ImportError("There’s no lichess game at that link.");
   }
   const game = toGame((await response.json()) as LichessGame);
-  if (game.variant) {
-    throw new ImportError("Exclam only reviews standard chess, not variants.");
+  if (!canReview(game)) {
+    throw new ImportError("Exclam only reviews standard chess and Chess960.");
   }
   return game;
 }
@@ -149,7 +156,7 @@ function toGame(game: LichessGame, username?: string): GameMeta {
     result: readResult(game),
     timeClass: TIME_CLASSES[game.speed],
     endedAt: game.lastMoveAt,
-    openingName: game.opening?.name,
+    openingName: game.variant === CHESS960 ? "Chess960" : game.opening?.name,
     moveCount: countMoves(game.pgn),
     finalFen: game.lastFen,
     pgn: game.pgn,

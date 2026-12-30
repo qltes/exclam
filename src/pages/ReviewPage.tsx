@@ -78,8 +78,8 @@ export function ReviewPage() {
           orientation={orientation}
           lastMove={
             preview
-              ? { uci: preview.lan, grade: "best" }
-              : played && { uci: played.uci, grade }
+              ? { from: preview.from, to: preview.to, grade: "best" }
+              : played && { from: played.from, to: played.to, grade }
           }
           bestMove={
             !preview && grade && hasBetterMove(grade) ? best : undefined

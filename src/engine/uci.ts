@@ -1,4 +1,4 @@
-import { Chess } from "chess.js";
+import { playMove } from "../chess960";
 
 // uci is the text protocol every chess engine speaks. you send lines like
 // "position fen ..." and "go depth 16", and it prints an "info" line every time it
@@ -41,7 +41,7 @@ export function parseInfo(text: string) {
 
 // plays an engine move like "e7e8q". the result has the readable name and the new position
 export function playUci(fen: string, uci: string) {
-  return new Chess(fen).move({
+  return playMove(fen, {
     from: uci.slice(0, 2),
     to: uci.slice(2, 4),
     promotion: uci[4],

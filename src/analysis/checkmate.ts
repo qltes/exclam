@@ -1,10 +1,11 @@
 import {
-  Chess,
+  type Chess,
   type Color,
   type PieceSymbol,
   type Square,
   SQUARES,
 } from "chess.js";
+import { loadFen } from "../chess960";
 import { PIECE_NAMES } from "./material";
 
 interface Piece {
@@ -34,7 +35,7 @@ export interface Checkmate {
 }
 
 export function explainMate(fen: string): Checkmate | undefined {
-  const chess = new Chess(fen);
+  const chess = loadFen(fen);
   if (!chess.isCheckmate()) return undefined;
   const loser = chess.turn();
   const winner = loser === "w" ? "b" : "w";

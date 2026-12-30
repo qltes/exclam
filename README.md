@@ -2,6 +2,8 @@
 
 free chess game review that runs in your browser. chess.com only gives you one free review a day and locks the rest behind a subscription, so i made my own. pull in your games from chess.com or lichess, or paste any pgn, and stockfish grades every move about the way chess.com does, from brilliant down to blunder. no account and no limit
 
+chess960 works too, those games just dont get opening names or book moves
+
 **try it at [qltes.github.io/exclam](https://qltes.github.io/exclam/)**
 
 <picture>

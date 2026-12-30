@@ -1,6 +1,11 @@
 import { countMoves, hashId } from "./pgn";
 import { ImportError, RateLimitError, request } from "./request";
-import type { GameMeta, LoadPage, TimeClass } from "./types";
+import {
+  CHESS960,
+  type GameMeta,
+  type LoadPage,
+  type TimeClass,
+} from "./types";
 
 const RETRY_MS = 3000;
 
@@ -76,7 +81,7 @@ function toGame(game: ChesscomGame, username: string): GameMeta {
     result: readResult(white, black),
     timeClass: game.time_class,
     endedAt: game.end_time * 1000,
-    openingName: readOpening(pgn),
+    openingName: game.rules === CHESS960 ? "Chess960" : readOpening(pgn),
     moveCount: countMoves(pgn),
     finalFen: game.fen,
     pgn,

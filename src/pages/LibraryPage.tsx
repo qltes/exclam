@@ -176,6 +176,7 @@ function latestRatings(games: GameMeta[]) {
   const ratings = new Map<TimeClass, number>();
   for (const game of games) {
     const { rating } = you(game);
+    // 960 has its own rating on both sites
     if (!game.timeClass || !rating || game.variant) continue;
     if (!ratings.has(game.timeClass)) ratings.set(game.timeClass, rating);
   }

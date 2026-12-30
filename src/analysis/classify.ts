@@ -1,4 +1,4 @@
-import { Chess } from "chess.js";
+import { countLegalMoves } from "../chess960";
 import type { PositionEval } from "../engine/uci";
 import type { Ply } from "../import/types";
 import { BRILLIANT, GREAT, MATE, MAX_POINTS_LOST, MISS } from "./config";
@@ -41,7 +41,7 @@ function pickGrade(
   { ply, before, after, previousPly, previous, inBook }: MoveToReview,
   { winBefore, winAfter, pointsLost }: Omit<MoveReview, "grade">,
 ): Grade {
-  if (new Chess(ply.fenBefore).moves().length === 1) return "forced";
+  if (countLegalMoves(ply.fenBefore) === 1) return "forced";
   // some book lines are just bad, like 2...f6. chess.com calls those mistakes too
   if (inBook && pointsLost <= MAX_POINTS_LOST.inaccuracy) return "book";
 

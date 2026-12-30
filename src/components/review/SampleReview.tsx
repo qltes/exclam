@@ -48,7 +48,11 @@ export function SampleReview() {
           fen={ply?.fenAfter ?? plies[0]!.fenBefore}
           label={ply ? `Position after ${ply.san}` : "Starting position"}
           lastMove={
-            ply && { uci: ply.uci, grade: reviews[currentPly - 1]!.grade }
+            ply && {
+              from: ply.from,
+              to: ply.to,
+              grade: reviews[currentPly - 1]!.grade,
+            }
           }
         />
         <MoveList
